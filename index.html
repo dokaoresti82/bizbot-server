@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizBot AI - WhatsApp Chatbot Agency Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">B</div>
+          <span class="brand-name">BizBot AI</span>
+        </div>
+        
+        <nav class="nav-menu">
+          <a class="nav-item active" data-tab="clients">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Klientët (Directory)
+          </a>
+          <a class="nav-item" data-tab="configurator">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Konfiguro Botin
+          </a>
+          <a class="nav-item" data-tab="prompt">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Gjeneratori i Promptit
+          </a>
+          <a class="nav-item" data-tab="simulator">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            WhatsApp Simulator
+          </a>
+          <a class="nav-item" data-tab="reservations">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Rezervimet & Leads
+          </a>
+        </nav>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="active-client-badge">
+          <span class="active-client-label">Klienti Aktiv</span>
+          <span class="active-client-name" id="activeClientLabel">Asnjë Klient</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Sticky Header -->
+      <header class="header">
+        <h1 class="page-title" id="pageTitle">Klientët (Directory)</h1>
+        <div class="header-actions">
+          <select class="role-badge-selector" id="roleSelector" title="Ndrysho rolin e përdoruesit">
+            <option value="super-admin">🔑 Super-Admin (Agjencia)</option>
+            <option value="biz-admin">🏢 Admin Biznesi (Klienti)</option>
+          </select>
+          <button class="btn btn-primary" id="newClientBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px;">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Klient i Ri
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-body">
+        
+        <!-- ================= TAB: CLIENTS DIRECTORY ================= -->
+        <section id="tab-clients" class="tab-panel">
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:24px;height:24px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value" id="statTotalClients">0</div>
+                <div class="stat-label">Total Klientë</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-green">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:24px;height:24px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 00-2 2H5a2 2 0 002-2V7a2 2 0 012-2h2m0 0h2m-2 0V3m2 2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V7a2 2 0 00-2-2h-2m-2 0h-2" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value" id="statTotalServices">0</div>
+                <div class="stat-label">Shërbime Totale</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-orange">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:24px;height:24px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value" id="statTotalBookings">0</div>
+                <div class="stat-label">Rezervime nga Simulatori</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:24px;height:24px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value" id="statConversion">0%</div>
+                <div class="stat-label">Shkalla e Konfirmimit</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert Banner -->
+          <div class="alert-banner">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <strong>Këshillë për Biznesin:</strong> Përdorni butonin <strong>Duplicate (Klonim)</strong> mbi një klient ekzistues për të krijuar shpejt një klient të ri me strukturë të ngjashme. Ndryshoni vetëm shërbimet, oraret dhe vendndodhjen për ta pasur gati në pak minuta!
+            </div>
+          </div>
+
+          <!-- Clients Grid -->
+          <div class="cards-grid" id="clientsGrid">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="clientsEmptyState" style="display: none;">
+            <div class="empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:32px;height:32px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="empty-title">Nuk ka asnjë klient ende</h3>
+            <p class="empty-desc">Shtoni klientin tuaj të parë (p.sh. një Berber ose Klinikë) për të filluar konfigurimin dhe simulimin e chatbot-it të tyre të inteligjencës artificiale.</p>
+            <button class="btn btn-primary" id="emptyStateCreateBtn">Krijo Klientin e Parë</button>
+          </div>
+        </section>
+
+        <!-- ================= TAB: BOT CONFIGURATOR ================= -->
+        <section id="tab-configurator" class="tab-panel" style="display: none;">
+          <div class="alert-banner" id="noActiveClientAlert" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div>
+              <strong>Kujdes:</strong> Ju lutem zgjidhni një klient aktiv në listë ose krijoni një të ri për të konfiguruar bazën e të dhënave të tij.
+            </div>
+          </div>
+
+          <div id="configuratorContent">
+            <form id="botConfigForm">
+              <!-- Section 1: Business Details -->
+              <div class="form-section">
+                <h3 class="form-section-title">1. Informacioni i Biznesit (Knowledge Base)</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="bizName">Emri i Biznesit</label>
+                    <input type="text" id="bizName" required placeholder="p.sh. Barber Dardania">
+                  </div>
+                  <div class="form-group">
+                    <label for="bizType">Lloji i Biznesit</label>
+                    <select id="bizType">
+                      <option value="Berber">Berber / Parukeri</option>
+                      <option value="Servis Kompjuterash">Servis Kompjuterash / Elektronike</option>
+                      <option value="Klinikë">Klinikë Mjekësore / Stomatologjike</option>
+                      <option value="Restorant">Restorant / Kafene</option>
+                      <option value="Auto Servis">Auto Servis / Riparim Makinash</option>
+                      <option value="Tjetër">Tjetër / Shërbim Specifik</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="bizHours">Orari i Punës</label>
+                    <input type="text" id="bizHours" required placeholder="p.sh. E hënë - E shtunë 09:00 - 20:00">
+                  </div>
+                  <div class="form-group">
+                    <label for="bizLocation">Lokacioni / Adresa</label>
+                    <input type="text" id="bizLocation" required placeholder="p.sh. Rruga Nënë Tereza, Kati 1, Prishtinë">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Services and Prices -->
+              <div class="form-section">
+                <h3 class="form-section-title">2. Lista e Shërbimeve dhe Çmimeve</h3>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:-15px; margin-bottom:20px;">
+                  Këto shërbime do të përdoren nga chatbot-i për t'u kthyer përgjigje klientëve dhe për të bërë rezervime.
+                </p>
+                
+                <div class="services-container" id="servicesList">
+                  <!-- Dynamically populated row list -->
+                </div>
+                
+                <button type="button" class="btn btn-secondary btn-sm" id="addServiceRowBtn" style="margin-top: 15px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:14px;height:14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                  </svg>
+                  Shto Shërbim
+                </button>
+              </div>
+
+              <!-- Section 3: Integrations & Webhooks -->
+              <div class="form-section">
+                <h3 class="form-section-title">3. Sistemi i Rezervimeve & Integrimet</h3>
+                <div class="form-grid">
+                  <div class="form-group full-width">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                      <input type="checkbox" id="hasIntegration" style="width:18px; height:18px; accent-color:var(--color-whatsapp);">
+                      <span>Ka integrim të automatizuar me Kalendar (Google Calendar / Calendly) përmes Make.com / Zapier</span>
+                    </label>
+                  </div>
+                  
+                  <div class="form-group full-width" id="webhookGroup" style="display: none;">
+                    <label for="webhookUrl">Webhook URL (Make/Zapier)</label>
+                    <input type="url" id="webhookUrl" placeholder="https://hook.us1.make.com/xxxxxxxxxxxxxxxxxxxxxxxx">
+                    <span style="font-size:11px; color:var(--text-muted);">
+                      Nëse plotësohet, rezervimet e kryera në simulator do të nisin një POST payload drejt këtij Webhook-u.
+                    </span>
+                  </div>
+
+                  <div class="form-group full-width" id="manualBookingNotice">
+                    <span style="font-size:13px; color:var(--text-secondary);">
+                      ℹ️ <strong>Mënyra Manuale:</strong> Meqenëse nuk ka integrim aktiv, bot-i do të mbledhë Emrin, Numrin e Telefonit dhe do t'i thotë klientit se rezervimi është i përkohshëm derisa stafi të dërgojë konfirmim me SMS.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 4: Automated Real WhatsApp Live Connection -->
+              <div class="form-section" id="liveWhatsAppSection">
+                <h3 class="form-section-title">4. Lidhja me WhatsApp Automatikisht (WhatsApp Cloud API)</h3>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:-15px; margin-bottom:20px;">
+                  Pasi të konfiguroni këto çelësa, chatbot-i do të mund të lidhet me një numër WhatsApp-i real përmes serverit backend të ofruar.
+                </p>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="waPhoneId">WhatsApp Phone Number ID</label>
+                    <input type="text" id="waPhoneId" placeholder="p.sh. 1029483829381">
+                  </div>
+                  <div class="form-group">
+                    <label for="openAiKey">OpenAI API Key (për Inteligjencën Artificiale)</label>
+                    <input type="text" id="openAiKey" placeholder="sk-proj-xxxxxxxxxxxxxxxxxxxxxxxx">
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="waToken">WhatsApp Permanent Access Token</label>
+                    <input type="text" id="waToken" placeholder="EAAGxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                  </div>
+                  
+                  <div class="form-group full-width">
+                    <div class="integration-card">
+                      <div class="integration-card-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px;color:var(--color-whatsapp)">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Si ta aktivizoni këtë në numrin tuaj real të WhatsApp?</span>
+                      </div>
+                      <div class="integration-card-body">
+                        1. Krijoni një llogari Developer në <a href="https://developers.facebook.com/" target="_blank" style="color:var(--color-whatsapp)">developers.facebook.com</a> dhe konfiguroni një aplikacion <strong>WhatsApp Business Cloud API</strong>.<br>
+                        2. Merrni <strong>Phone Number ID</strong> dhe <strong>Permanent Access Token</strong> dhe ruajini më sipër.<br>
+                        3. Ruani çelësin tuaj të <strong>OpenAI</strong> për t'i dhënë bot-it inteligjencën e gjenerimit të përgjigjeve.<br>
+                        4. Ne kemi krijuar një skedar serveri <strong>[whatsapp_bot_server.js](file:///d:/BizBot AI/whatsapp_bot_server.js)</strong> në këtë projekt. Ekzekutojeni atë në kompjuter ose në një server VPS me komandën:
+                        <code class="integration-code">node whatsapp_bot_server.js</code>
+                        5. Konfiguroni Webhook-un në Meta Developer Portal dy herë: një herë për verifikim dhe një herë për marrjen e mesazheve duke përdorur një URL publike të sigurt (p.sh. ngrok ose Cloudflare tunnel) që drejton te porti <code>3000</code> i serverit tuaj.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                <button type="submit" class="btn btn-primary" id="saveConfigBtn">Ruaj Konfigurimin</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================= TAB: PROMPT GENERATOR ================= -->
+        <section id="tab-prompt" class="tab-panel" style="display: none;">
+          <div class="alert-banner">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <div>
+              <strong>Prompti i Gjeneruar!</strong> Ky prompt është optimizuar posaçërisht për kanalin WhatsApp të klientit tuaj. Kopjojeni dhe vendoseni direkt në fushën "System Prompt / Instructions" në Botpress, Voiceflow ose OpenAI Assistant tuaj.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h3 style="font-family:var(--font-display); font-size:18px; font-weight:600;">System Prompt në Gjuhën Shqipe</h3>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-secondary btn-sm" id="downloadConfigJsonBtn">
+                Shkarko JSON Config
+              </button>
+              <button class="btn btn-primary btn-sm" id="copyPromptBtn">
+                Kopjo Promptin
+              </button>
+            </div>
+          </div>
+
+          <div class="prompt-box" id="generatedPromptText">
+            <!-- Will be dynamically built in javascript -->
+          </div>
+        </section>
+
+        <!-- ================= TAB: WHATSAPP SIMULATOR ================= -->
+        <section id="tab-simulator" class="tab-panel" style="display: none;">
+          <!-- WhatsApp layout simulator -->
+          <div class="simulator-layout">
+            
+            <!-- Left Pane: Chats list -->
+            <div class="sim-sidebar">
+              <div class="sim-sidebar-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <div class="sim-avatar" id="simClientAvatar">B</div>
+                  <div style="display: flex; flex-direction: column;">
+                    <span style="font-size:14px; font-weight: 600; color:#e9edef;" id="simSidebarClientName">Client Name</span>
+                    <span style="font-size:11px; color:#8696a0;">Chatbot Simulator</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sim-chat-list">
+                <div class="sim-chat-item">
+                  <div class="sim-avatar">K</div>
+                  <div class="sim-chat-details">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span class="sim-chat-name" id="simUserChatName">Klienti (Testuesi)</span>
+                      <span class="sim-chat-time" id="simChatLastTime">12:00</span>
+                    </div>
+                    <div class="sim-chat-msg" id="simChatLastMsg">Nis një mesazh për të testuar botin...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Pane: Active Chat window -->
+            <div class="sim-chat-area">
+              <div class="sim-chat-header">
+                <div class="sim-avatar" id="simHeaderAvatar">B</div>
+                <div class="sim-header-info">
+                  <div class="sim-header-title" id="simHeaderClientName">Emri i Biznesit</div>
+                  <div class="sim-header-status">online • Asistent Virtual AI</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="resetChatBtn" style="background:#2a3942; border:none; color:#e9edef;">
+                  Rifillo Chat-in
+                </button>
+              </div>
+
+              <!-- Messages stream -->
+              <div class="sim-messages-container" id="simMessageStream">
+                <!-- Dynamically populated message bubbles -->
+              </div>
+
+              <!-- Message input -->
+              <form id="simInputForm" class="sim-input-area">
+                <input type="text" id="simInputText" class="sim-input-box" placeholder="Shkruaj një mesazh këtu në shqip..." autocomplete="off">
+                <button type="submit" class="sim-send-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                  </svg>
+                </button>
+              </form>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= TAB: RESERVATIONS TRACKER ================= -->
+        <section id="tab-reservations" class="tab-panel" style="display: none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h3 style="font-family:var(--font-display); font-size:18px; font-weight:600;">Rezervimet dhe Leads të mbledhura nga Simulatori</h3>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-secondary btn-sm btn-excel" id="exportExcelBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px;height:16px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Eksporto në Excel
+              </button>
+              <button class="btn btn-secondary btn-sm" id="clearLeadsBtn">Fshi të gjitha</button>
+            </div>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Klienti (Biznesi)</th>
+                  <th>Emri i Konsumatorit</th>
+                  <th>Numri i Telefonit</th>
+                  <th>Shërbimi</th>
+                  <th>Koha / Data e rezervuar</th>
+                  <th>Mënyra</th>
+                  <th>Statusi</th>
+                  <th>Veprime</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody">
+                <!-- Dynamically populated table rows -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Create Client -->
+  <div class="modal-overlay" id="createClientModal">
+    <div class="modal">
+      <h3 class="modal-title">Shto Klient të Ri</h3>
+      <form id="createClientForm">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="newClientName">Emri i Biznesit</label>
+          <input type="text" id="newClientName" required placeholder="p.sh. Barber Shop Elite">
+        </div>
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="newClientType">Lloji i Biznesit</label>
+          <select id="newClientType">
+            <option value="Berber">Berber / Parukeri</option>
+            <option value="Servis Kompjuterash">Servis Kompjuterash</option>
+            <option value="Klinikë">Klinikë Mjekësore / Stomatologjike</option>
+            <option value="Restorant">Restorant / Kafene</option>
+            <option value="Auto Servis">Auto Servis</option>
+            <option value="Tjetër">Tjetër</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelCreateBtn">Anulo</button>
+          <button type="submit" class="btn btn-primary">Krijo Klient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
